@@ -47,10 +47,10 @@ The project aims to:
 | Data preparation | Cleaned and validated source tables | Completed |
 | Data quality | Documented checks, anomalies and treatment decisions | Completed — source-table assessments |
 | Data modelling | Power BI semantic model, location dimension and relationships | Completed — initial model |
-| KPI development | Documented DAX measures | Planned |
+| KPI development | Documented and initially validated DAX measures | Completed — initial measure library |
 | Reporting | Interactive Power BI dashboards | Planned |
 | Business analysis | Findings and recommendations | Planned |
-| Quality assurance | Validation of calculations and report behaviour | Planned |
+| Quality assurance | Validation of calculations and report behaviour | In progress — initial DAX checks completed; report validation pending |
 
 ## 5. Data Sources
 
@@ -101,7 +101,7 @@ Data quality is assessed before developing analytical measures and reports.
 
 Checks include column completeness, data types, identifier uniqueness, missing values, business-rule validation, timestamp consistency and cross-table investigations.
 
-**All nine source datasets have been assessed, cleaned where appropriate, documented and verified after saving.** Unusual records have been retained where there is insufficient evidence to justify changing or removing them. Cross-table integrity and analytical suitability will receive further validation during semantic modelling.
+**All nine source datasets have been assessed, cleaned where appropriate, documented and verified after saving.** Unusual records have been retained where there is insufficient evidence to justify changing or removing them. Cross-table integrity and analytical suitability continue to be assessed through DAX validation and report development.
 
 ### Orders Dataset — Completed Assessment
 
@@ -189,7 +189,7 @@ These findings will be considered when analysing product categories, freight cos
 
 ### Order Reviews Dataset — Completed Assessment
 
-The Reviews dataset contains **99,224 records**. Its source-table assessment and cleaning are complete. Review data will support customer satisfaction analysis, including review scores and their relationship with delivery performance. Review-level relationships and the appropriate analytical grain will be validated during semantic modelling.
+The Reviews dataset contains **99,224 records**. Its source-table assessment and cleaning are complete. Review data will support customer satisfaction analysis, including review scores and their relationship with delivery performance. Review-level relationships and the appropriate analytical grain remain important considerations when interpreting measures and building report visuals.
 
 **Detailed documentation:** [Reviews Data Cleaning Report](data-cleaning/06-reviews-data-cleaning.md)
 
@@ -245,7 +245,7 @@ The added English descriptions are project-defined mappings, not values from the
 
 ### Cross-Table Validation and Model Readiness
 
-Source-table cleaning is complete. The initial semantic model has been created and its nine relationships configured with many-to-one cardinality and single-direction filtering. The location dimension incorporates ZIP prefixes missing from the geolocation source. Further validation remains necessary for payment-to-order reconciliation, calculation behavior across tables, and the analytical implications of payment and review record grains. These outstanding checks are not described as completed.
+Source-table cleaning is complete. The initial semantic model has been created and its nine relationships configured with many-to-one cardinality and single-direction filtering. The location dimension incorporates ZIP prefixes missing from the geolocation source. Further validation remains necessary for payment-to-order reconciliation, calculation behavior across tables, and the analytical implications of payment and review record grains. Initial DAX measures have been tested, but these outstanding checks are not described as fully completed.
 
 ## 8A. Power BI Data Modeling — Completed Initial Model
 
@@ -257,11 +257,33 @@ The `dim_location` lookup uses a unique five-character ZIP-code prefix as its ke
 
 ### Relationships and filtering
 
-The model has **nine many-to-one relationships** with single-direction filtering. The customer-to-location relationship is active. The seller-to-location relationship is **inactive** to prevent ambiguous filter paths and can be activated within suitable DAX calculations when seller geography is needed. This is an initial, documented reporting model; DAX and report-level validation are upcoming.
+The model has **nine many-to-one relationships** with single-direction filtering. The customer-to-location relationship is active. The seller-to-location relationship is **inactive** to prevent ambiguous filter paths and can be activated within suitable DAX calculations when seller geography is needed. This is an initial, documented reporting model. Initial DAX measure validation is complete; report-level validation remains upcoming.
 
 **Detailed documentation:** [Data Modeling and Location Dimension Report](data-modeling/DATA_MODELING_REPORT.md)
 
 **Model diagram:** [View Power BI relationship diagram](data-modeling/images/power-bi-data-model.png)
+
+## 8B. DAX Measures — Completed Initial Development and Validation
+
+A dedicated `DAX Measures` table was created in Power BI to organize reusable business calculations. The initial measure library has been developed and tested using card visuals and date-filter scenarios. These validation pages are working checks, not the final dashboard design.
+
+### Measures covered
+
+- **Sales and revenue:** total revenue, average order value, payment value, freight cost, revenue per customer and product, and related averages.
+- **Orders and fulfillment:** order counts, delivered and cancelled orders, delivery success, item counts, and order-related averages.
+- **Delivery performance:** early, on-time and late deliveries, delivery rates, average delivery durations, delays and maximum delay measures.
+- **Customer satisfaction:** review counts, review coverage, unreviewed orders, average review scores and review comparisons by order status.
+- **Time intelligence:** previous-month and previous-year comparisons, month-over-month and year-over-year growth, year-to-date metrics and prior-year YTD comparisons for revenue, orders and average order value.
+
+### Initial validation and limitations
+
+Measures were checked in Power BI using report-page card visuals, including comparisons across selected 2017 and 2018 date ranges. Prior-year measures may correctly return blank when a comparable earlier period is unavailable. These checks establish an initial baseline; they do not replace end-to-end validation of interactive visuals, cross-filtering, geographic roles or all source-grain assumptions.
+
+Further DAX measures will be introduced only if a specific reporting or analytical requirement makes them necessary.
+
+**Detailed documentation:** [DAX Measures Report](dax-measures/DAX_MEASURES_REPORT.md)
+
+**Validation screenshots:** [Measures — Page 1](dax-measures/images/dax-measures-page-1.png) | [Measures — Page 2](dax-measures/images/dax-measures-page-2.png)
 
 ## 9. Analytical Approach
 
@@ -299,15 +321,22 @@ The project follows a structured workflow:
 - Disabled loading of intermediate validation and transformation queries without deleting them.
 - Documented the model and added a Power BI relationship diagram in [`data-modeling/`](data-modeling/DATA_MODELING_REPORT.md).
 
-**Current Phase — DAX KPI Development and Model Validation**
+**Completed — Initial DAX KPI Development and Validation**
 
-- Define business metrics and validate their calculations against the underlying data.
-- Check filter behavior and the effects of payment, review and location relationship choices.
+- Created a dedicated `DAX Measures` table and developed reusable measures across sales, orders, fulfillment, delivery, reviews and time intelligence.
+- Tested measures with card visuals and date selections, including month-over-month, year-over-year and year-to-date comparisons.
+- Documented KPI development and validation evidence in [`dax-measures/`](dax-measures/DAX_MEASURES_REPORT.md).
+- Deferred additional measures unless needed for a defined reporting requirement.
+
+**Current Phase — Power BI Report Development and Visualization**
+
+- Plan report pages around management questions and the existing KPI library.
+- Build interactive visuals, filters and navigation.
+- Validate visual behavior and measure results under report filters.
 
 **Upcoming**
 
-- Develop and test additional DAX measures and KPIs.
-- Build and validate management dashboards.
+- Complete dashboard quality assurance, including cross-table and geographic filtering checks.
 - Produce business insights, limitations and recommendations.
 
 ## 11. Data Source
