@@ -2,7 +2,7 @@
 
 **Business Intelligence | Power BI | Power Query | DAX | Data Modelling | Business Analytics**
 
-**Project Status:** In Progress  
+**Project Status:** Dashboard development completed; business insights and final portfolio integration pending  
 **Industry:** E-Commerce / Online Retail  
 **Data Source:** Brazilian E-Commerce Public Dataset by Olist
 
@@ -14,7 +14,7 @@ This project involves developing an end-to-end business intelligence solution fo
 
 The objective is to transform raw transactional data into reliable, actionable business insights that support management decision-making.
 
-The engagement covers business requirements, data preparation, quality assurance, data modelling, KPI development, interactive reporting and business recommendations.
+The project covers business requirements, data preparation, quality assurance, data modelling, KPI development, interactive reporting and business recommendations. The dashboard development phase is complete; the detailed business insights report remains the next deliverable.
 
 ## 2. Business Problem
 
@@ -46,11 +46,11 @@ The project aims to:
 | --- | --- | --- |
 | Data preparation | Cleaned and validated source tables | Completed |
 | Data quality | Documented checks, anomalies and treatment decisions | Completed — source-table assessments |
-| Data modelling | Power BI semantic model, location dimension and relationships | Completed — initial model |
-| KPI development | Documented and initially validated DAX measures | Completed — initial measure library |
-| Reporting | Interactive Power BI dashboards | Planned |
+| Data modelling | Power BI semantic model, location dimension and relationships | Completed — documented model |
+| KPI development | Documented and initially validated DAX measures | Completed — measure library and initial validation |
+| Reporting | Five Power BI analytical dashboards (6 KPI cards and 24 charts) | Completed — final visual review |
 | Business analysis | Findings and recommendations | Planned |
-| Quality assurance | Validation of calculations and report behaviour | In progress — initial DAX checks completed; report validation pending |
+| Quality assurance | Validation of calculations and report behaviour | Initial DAX validation and dashboard visual review completed; comprehensive technical validation not claimed |
 
 ## 5. Data Sources
 
@@ -77,23 +77,43 @@ The analysis uses nine related CSV datasets from the public Olist Brazilian E-Co
 | DAX | Business metrics and analytical calculations |
 | GitHub | Version control, documentation and project delivery |
 
-## 7. Planned Dashboard Deliverables
+## 7. Completed Power BI Dashboards
 
-### Sales Overview
+Five management-facing Power BI analytical pages have been developed and visually reviewed, comprising **six KPI cards and 24 charts**. The screenshots below show the finalized dashboard presentation. The separate validation pages support measure checking and are not counted among these five dashboards.
 
-Revenue trends, order volumes, product performance and commercial KPIs.
+**Full documentation:** [Dashboard Development Report](dashboard-development/DASHBOARD_DEVELOPMENT_REPORT.md)
 
-### Customer Analysis
+### 7.1 Executive Overview
 
-Customer distribution, purchasing patterns and geographical performance.
+![Executive Overview dashboard](dashboard-development/images/Executive%20Overview.png)
 
-### Delivery Performance
+Provides six headline KPIs — Total Revenue (**R$13.59M**), Total Orders (**99,441**), Average Order Value (**R$136.68**), Total Customers (**96,096**), Delivery Success Rate (**97.02%**), and Average Review Score (**4.09**) — alongside six monthly trends covering revenue, orders, order value, delivery success, on-time delivery, and review scores.
 
-Order fulfilment, delivery duration, delays and operational efficiency.
+### 7.2 Sales & Revenue Analysis
 
-### Customer Satisfaction
+![Sales and Revenue Analysis dashboard](dashboard-development/images/Sales%20%26%20Revenue%20Analysis.png)
 
-Review scores, customer feedback and relationships with delivery outcomes.
+Five charts examine year-over-year revenue and order growth, revenue by product category, the ten highest-revenue sellers, and payment value by payment type. **Payment value and item-price revenue are distinct measures.**
+
+### 7.3 Customer & Geographic Analysis
+
+![Customer and Geographic Analysis dashboard](dashboard-development/images/Customer%20and%20Geographic%20Analysis.png)
+
+Four charts examine customers by state, revenue by customer state, the ten highest-revenue cities, and the distribution of customer purchase frequency.
+
+### 7.4 Delivery & Logistics Performance
+
+![Delivery and Logistics Performance dashboard](dashboard-development/images/Delivery%20%26%20Logistics%20Performance.png)
+
+Five charts cover monthly late-delivery rates, actual versus estimated delivery time, late deliveries by state, average freight cost by state, and order delivery status.
+
+### 7.5 Customer Satisfaction & Reviews
+
+![Customer Satisfaction and Reviews dashboard](dashboard-development/images/Customer%20Satisfaction%20%26%20Reviews.png)
+
+Four charts examine review score distribution, monthly average review score, average review score by order status, and the difference in average review scores between on-time and late deliveries.
+
+**Interpretation note:** These dashboards support descriptive analysis and exploration. Detailed findings, business implications, recommendations, and analytical limitations will be developed separately in the forthcoming Business Insights Report; associations in the visuals do not, by themselves, establish causation.
 
 ## 8. Data Quality Assessment
 
@@ -328,16 +348,21 @@ The project follows a structured workflow:
 - Documented KPI development and validation evidence in [`dax-measures/`](dax-measures/DAX_MEASURES_REPORT.md).
 - Deferred additional measures unless needed for a defined reporting requirement.
 
-**Current Phase — Power BI Report Development and Visualization**
+**Completed — Power BI Dashboard Development and Visual Review**
 
-- Plan report pages around management questions and the existing KPI library.
-- Build interactive visuals, filters and navigation.
-- Validate visual behavior and measure results under report filters.
+- Developed five business-facing report pages containing **six KPI cards and 24 charts**.
+- Finalized chart titles, category labels, layouts, and presentation refinements.
+- Reviewed all five dashboard pages visually and confirmed displayed headline KPIs against the previously established values.
+- Updated dashboard screenshots and documentation in [`dashboard-development/`](dashboard-development/DASHBOARD_DEVELOPMENT_REPORT.md).
+- Kept visual review separate from comprehensive technical validation of every calculation, relationship, and interaction.
 
-**Upcoming**
+**Next Phase — Business Insights and Portfolio Integration**
 
-- Complete dashboard quality assurance, including cross-table and geographic filtering checks.
-- Produce business insights, limitations and recommendations.
+- Analyze the dashboard findings across sales, customers, geography, logistics, and satisfaction.
+- Document supporting evidence, business implications, actionable recommendations, and limitations.
+- Create `business-insights/BUSINESS_INSIGHTS_REPORT.md`, referencing existing dashboard screenshots without duplicating image files.
+- Link the completed insights report from this README and perform the final portfolio review.
+- Optionally prepare an executive PowerPoint presentation after the written report is complete.
 
 ## 11. Data Source
 
