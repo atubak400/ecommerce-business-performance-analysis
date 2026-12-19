@@ -2,7 +2,7 @@
 
 **Business Intelligence | Power BI | Power Query | DAX | Data Modelling | Business Analytics**
 
-**Project Status:** Dashboard development completed; business insights and final portfolio integration pending  
+**Project Status:** Completed — dashboards, business insights, and project documentation; optional executive presentation not included  
 **Industry:** E-Commerce / Online Retail  
 **Data Source:** Brazilian E-Commerce Public Dataset by Olist
 
@@ -14,7 +14,7 @@ This project involves developing an end-to-end business intelligence solution fo
 
 The objective is to transform raw transactional data into reliable, actionable business insights that support management decision-making.
 
-The project covers business requirements, data preparation, quality assurance, data modelling, KPI development, interactive reporting and business recommendations. The dashboard development phase is complete; the detailed business insights report remains the next deliverable.
+The project covers business requirements, data preparation, quality assurance, data modelling, KPI development, interactive reporting and evidence-based business recommendations. The five dashboards and the detailed Business Insights & Recommendations Report are complete.
 
 ## 2. Business Problem
 
@@ -49,7 +49,7 @@ The project aims to:
 | Data modelling | Power BI semantic model, location dimension and relationships | Completed — documented model |
 | KPI development | Documented and initially validated DAX measures | Completed — measure library and initial validation |
 | Reporting | Five Power BI analytical dashboards (6 KPI cards and 24 charts) | Completed — final visual review |
-| Business analysis | Findings and recommendations | Planned |
+| Business analysis | Findings, implications, recommendations and limitations | Completed — documented business insights report |
 | Quality assurance | Validation of calculations and report behaviour | Initial DAX validation and dashboard visual review completed; comprehensive technical validation not claimed |
 
 ## 5. Data Sources
@@ -113,7 +113,11 @@ Five charts cover monthly late-delivery rates, actual versus estimated delivery 
 
 Four charts examine review score distribution, monthly average review score, average review score by order status, and the difference in average review scores between on-time and late deliveries.
 
-**Interpretation note:** These dashboards support descriptive analysis and exploration. Detailed findings, business implications, recommendations, and analytical limitations will be developed separately in the forthcoming Business Insights Report; associations in the visuals do not, by themselves, establish causation.
+**Interpretation note:** These dashboards support descriptive analysis and exploration. The completed [Business Insights & Recommendations Report](business-insights/BUSINESS_INSIGHTS_REPORT.md) documents findings, implications, recommendations and analytical limitations. Associations in the visuals do not, by themselves, establish causation.
+
+### Business Insights & Recommendations
+
+**[Read the Business Insights & Recommendations Report](business-insights/BUSINESS_INSIGHTS_REPORT.md)** for the executive summary, dashboard-supported evidence, prioritized management actions, and limitations. The report references the existing dashboard screenshots without duplicating them.
 
 ## 8. Data Quality Assessment
 
@@ -356,13 +360,12 @@ The project follows a structured workflow:
 - Updated dashboard screenshots and documentation in [`dashboard-development/`](dashboard-development/DASHBOARD_DEVELOPMENT_REPORT.md).
 - Kept visual review separate from comprehensive technical validation of every calculation, relationship, and interaction.
 
-**Next Phase — Business Insights and Portfolio Integration**
+**Completed — Business Insights and Portfolio Documentation**
 
-- Analyze the dashboard findings across sales, customers, geography, logistics, and satisfaction.
-- Document supporting evidence, business implications, actionable recommendations, and limitations.
-- Create `business-insights/BUSINESS_INSIGHTS_REPORT.md`, referencing existing dashboard screenshots without duplicating image files.
-- Link the completed insights report from this README and perform the final portfolio review.
-- Optionally prepare an executive PowerPoint presentation after the written report is complete.
+- Analyzed all five dashboards across sales, customers, geography, logistics, and satisfaction.
+- Documented dashboard evidence, business implications, prioritized recommendations, and analytical limitations.
+- Added the [Business Insights & Recommendations Report](business-insights/BUSINESS_INSIGHTS_REPORT.md), referencing the existing dashboard screenshots without duplicating image files.
+- Linked the report from the main README for portfolio navigation.
 
 ## 11. Data Source
 

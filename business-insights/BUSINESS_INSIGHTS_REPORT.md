@@ -224,4 +224,3 @@ The strongest near-term analytical opportunity is to investigate the delivery di
 - [Data Modeling Report](../data-modeling/DATA_MODELING_REPORT.md)
 - [Olist Brazilian E-Commerce Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-**Optional subsequent deliverable:** An executive PowerPoint presentation summarizing the highest-priority findings, implications and recommendations. This is separate from the completed Markdown analysis and is not required for project completion.
