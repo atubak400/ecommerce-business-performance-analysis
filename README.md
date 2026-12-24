@@ -97,7 +97,7 @@ Five charts examine year-over-year revenue and order growth, revenue by product 
 
 ### 7.3 Customer & Geographic Analysis
 
-![Customer and Geographic Analysis dashboard](dashboard-development/images/Customer%20and%20Geographic%20Analysis.png)
+![Customer and Geographic Analysis dashboard](dashboard-development/images/Customer%20%26%20Geographic%20Analysis.png)
 
 Four charts examine customers by state, revenue by customer state, the ten highest-revenue cities, and the distribution of customer purchase frequency.
 
