@@ -79,7 +79,7 @@ The analysis uses nine related CSV datasets from the public Olist Brazilian E-Co
 
 ### Technical Methods & Implementation
 
-For a technical walkthrough of the implementation—including CSV ingestion and Import mode, Power Query **Group By**, **Merge Queries and join types**, duplicate handling, key design, relationships, filter direction, DAX calculated tables, and validation—see the **[Technical Methods & Implementation Report](data-modeling/TECHNICAL_METHODS_AND_IMPLEMENTATION.md)**. The report distinguishes confirmed methods from transformation details scheduled for further verification.
+For a technical walkthrough of the implementation—including CSV ingestion and Import mode, Power Query **Group By**, **Merge Queries and join types**, duplicate handling, key design, relationships, filter direction, DAX calculated tables, and validation—see the **[Technical Methods & Implementation Report](./TECHNICAL_METHODS_AND_IMPLEMENTATION.md)**. The report distinguishes confirmed methods from transformation details scheduled for further verification.
 
 ## 7. Completed Power BI Dashboards
 
