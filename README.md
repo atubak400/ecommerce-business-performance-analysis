@@ -77,6 +77,10 @@ The analysis uses nine related CSV datasets from the public Olist Brazilian E-Co
 | DAX | Business metrics and analytical calculations |
 | GitHub | Version control, documentation and project delivery |
 
+### Technical Methods & Implementation
+
+For a technical walkthrough of the implementation—including CSV ingestion and Import mode, Power Query **Group By**, **Merge Queries and join types**, duplicate handling, key design, relationships, filter direction, DAX calculated tables, and validation—see the **[Technical Methods & Implementation Report](data-modeling/TECHNICAL_METHODS_AND_IMPLEMENTATION.md)**. The report distinguishes confirmed methods from transformation details scheduled for further verification.
+
 ## 7. Completed Power BI Dashboards
 
 Five management-facing Power BI analytical pages have been developed and visually reviewed, comprising **six KPI cards and 24 charts**. The screenshots below show the finalized dashboard presentation. The separate validation pages support measure checking and are not counted among these five dashboards.
@@ -269,11 +273,11 @@ The added English descriptions are project-defined mappings, not values from the
 
 ### Cross-Table Validation and Model Readiness
 
-Source-table cleaning is complete. The initial semantic model has been created and its nine relationships configured with many-to-one cardinality and single-direction filtering. The location dimension incorporates ZIP prefixes missing from the geolocation source. Further validation remains necessary for payment-to-order reconciliation, calculation behavior across tables, and the analytical implications of payment and review record grains. Initial DAX measures have been tested, but these outstanding checks are not described as fully completed.
+Source-table cleaning is complete. The initial semantic model has been created and its ten relationships configured with many-to-one cardinality and single-direction filtering. The location dimension incorporates ZIP prefixes missing from the geolocation source. Further validation remains necessary for payment-to-order reconciliation, calculation behavior across tables, and the analytical implications of payment and review record grains. Initial DAX measures have been tested, but these outstanding checks are not described as fully completed.
 
 ## 8A. Power BI Data Modeling — Completed Initial Model
 
-The Power BI semantic model contains **nine loaded tables**: seven transactional and business-entity tables (orders, order items, customers, payments, products, reviews and sellers), the product-category translation lookup, and `dim_location`. The original geolocation source and intermediate validation queries remain in Power Query with loading disabled, preserving the transformation work without cluttering the reporting model.
+The Power BI semantic model includes **nine loaded reporting tables derived from the source datasets**: seven transactional and business-entity tables (orders, order items, customers, payments, products, reviews and sellers), the product-category translation lookup, and `dim_location`. It also includes the DAX calculated tables `dim_date` (a continuous calendar from 1 January 2016 to 31 December 2018) and `Customer Purchase Frequency` (a disconnected customer-level purchase-count table), alongside a dedicated `DAX Measures` table. The original geolocation source and intermediate validation queries remain in Power Query with loading disabled, preserving the transformation work without cluttering the reporting model.
 
 ### Geographic dimension and coverage
 
@@ -281,7 +285,7 @@ The `dim_location` lookup uses a unique five-character ZIP-code prefix as its ke
 
 ### Relationships and filtering
 
-The model has **nine many-to-one relationships** with single-direction filtering. The customer-to-location relationship is active. The seller-to-location relationship is **inactive** to prevent ambiguous filter paths and can be activated within suitable DAX calculations when seller geography is needed. This is an initial, documented reporting model. Initial DAX measure validation is complete; report-level validation remains upcoming.
+The current model has **ten many-to-one relationships** with single-direction filtering: **nine active and one inactive**. The active `orders`-to-`dim_date` relationship supports time-based reporting. The customer-to-location relationship is active. The seller-to-location relationship is **inactive** to prevent ambiguous filter paths and can be activated within suitable DAX calculations when seller geography is needed. This is an initial, documented reporting model. Initial DAX measure validation is complete; report-level validation remains upcoming.
 
 **Detailed documentation:** [Data Modeling and Location Dimension Report](data-modeling/DATA_MODELING_REPORT.md)
 
@@ -340,8 +344,9 @@ The project follows a structured workflow:
 
 - Built `dim_location` with **19,177 unique ZIP-code prefixes**, extending the original geolocation coverage to include customer-only and seller-only locations.
 - Retained missing latitude and longitude as null rather than inventing coordinates.
-- Configured **nine many-to-one, single-direction relationships** across the nine loaded reporting tables.
+- Configured **ten many-to-one, single-direction relationships** (nine active, one inactive) across the reporting model, including the `dim_date` relationship.
 - Kept the seller-to-location relationship inactive to avoid ambiguous filter paths.
+- Created `dim_date` using DAX `CALENDAR(DATE(2016,1,1), DATE(2018,12,31))` and a disconnected `Customer Purchase Frequency` calculated table using `SUMMARIZE`, `ADDCOLUMNS`, `CALCULATE` and `DISTINCTCOUNT`.
 - Disabled loading of intermediate validation and transformation queries without deleting them.
 - Documented the model and added a Power BI relationship diagram in [`data-modeling/`](data-modeling/DATA_MODELING_REPORT.md).
 
