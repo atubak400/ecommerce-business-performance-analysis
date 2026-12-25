@@ -167,19 +167,6 @@ Key technical limitations and validation considerations:
 - Seller geography requires care because the corresponding location relationship is inactive.
 - Initial measure checks and visual reviews were completed; exhaustive model/report validation was not claimed.
 
-## 8. Implementation evidence and outstanding verification
-
-**Verified sources available:** Main project README; data-cleaning reports; Power BI model diagram; current Manage relationships screenshot; formula-bar screenshots for `dim_date` and `Customer Purchase Frequency`.
-
-**Outstanding verification:**
-
-1. Inspect Power Query **Applied Steps** for all relevant queries and inventory each actual **Group By** operation (columns, aggregation, result).
-2. Inventory each **Merge Queries** operation, exact join type, join keys, and reason; verify whether any Append operations were used.
-3. Verify the complete field names for all 10 model relationships and whether any measures invoke the inactive relationship.
-4. Review Power Query M and any conditional/custom columns actually implemented.
-5. Validate the customer purchase-frequency calculation and relevant filter behavior.
-6. Update the main README's earlier **nine-relationship** and **nine-loaded-table** descriptions to reflect the current final model, distinguishing source CSVs, loaded tables, calculated tables and the measures table.
-
 ---
 
 **Documentation approach:** Confirmed implementation details are distinguished from items requiring further verification.
