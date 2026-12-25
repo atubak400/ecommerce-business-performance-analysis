@@ -3,11 +3,11 @@
 **Project:** E-Commerce Business Performance Analysis (Olist)  
 **Platform:** Microsoft Power BI Desktop  
 **Core technologies:** Power Query (M), Power BI semantic modeling, DAX  
-**Document status:** Working technical reference — verified implementation facts are distinguished from items awaiting step-level review.
+**Document status:** Technical implementation reference; pending verification items are identified where applicable.
 
 ## 1. Purpose and technical workflow
 
-This document explains **how** the Olist business intelligence solution was developed, not just what its dashboards display. It is intended to help technical reviewers and interviewers assess data preparation, transformation, modeling, calculation, and validation decisions.
+This document records the data ingestion, preparation, transformation, modeling, calculation, and validation methods used to develop the Olist business intelligence solution.
 
 **Workflow:** Nine source CSV datasets → Power BI Desktop (Get Data, **Import** storage mode) → Power Query profiling, cleaning and transformations → Power BI semantic model → DAX calculations → five analytical dashboard pages.
 
@@ -38,7 +38,7 @@ The nine original Olist datasets were supplied as CSV files and brought into Pow
 
 The nine source subject areas were Orders, Order Items, Customers, Products, Payments, Reviews, Sellers, Geolocation, and Product Category Translation. Not every source query was loaded as a reporting table: the original geolocation query and intermediate validation queries were retained in Power Query with loading disabled, while a prepared `dim_location` lookup was loaded instead.
 
-**Technical interview explanation:** I chose a CSV-to-Power BI Import workflow appropriate to the supplied public files, transformed and validated them in Power Query, and organized the resulting tables into a reporting model rather than analyzing each CSV independently.
+The CSV-to-Power BI Import workflow supports repeatable preparation and validation in Power Query, with related tables organized in a semantic model for reporting.
 
 ## 4. Power Query: grouping, merges and joins
 
@@ -46,9 +46,9 @@ The nine source subject areas were Orders, Order Items, Customers, Products, Pay
 
 **Group By** combines rows sharing selected column values and computes aggregations such as row counts, distinct counts, minima, maxima, or other summaries. It is particularly useful for duplicate investigations, checking uniqueness, and constructing lookup-level summaries.
 
-**Project status:** Group By was used during development, but the specific queries, columns, aggregation functions and outputs have not yet been rechecked against the Applied Steps. These details will be added after reviewing the Power Query queries. No unverified grouping operation is claimed here as a completed implementation.
+**Project status:** Group By was used during development, but the specific queries, columns, aggregation functions and outputs have not yet been rechecked against the Applied Steps. These details require verification against the Power Query queries. No unverified grouping operation is claimed here as a completed implementation.
 
-**Evidence to capture in the next review:** query name; input grain; grouping column(s); aggregation and output column(s); reason for grouping; resulting row count; screenshot or M step.
+**Implementation details pending verification:** query name; input grain; grouping column(s); aggregation and output column(s); reason for grouping; resulting row count; screenshot or M step.
 
 ### 4.2 Merge Queries and join types
 
@@ -158,7 +158,7 @@ See the project's [DAX Measures Report](../dax-measures/DAX_MEASURES_REPORT.md) 
 
 The final report contains **five dashboard pages**, **24 charts**, and **six KPI cards**. Separate DAX validation pages are not included in those dashboard totals.
 
-Key technical limitations and checks to discuss honestly in interviews:
+Key technical limitations and validation considerations:
 
 - CSV Import data requires refresh to reflect source changes; it is not a live DirectQuery feed.
 - Some source anomalies were retained and may require measure-specific exclusions or careful interpretation.
@@ -167,11 +167,11 @@ Key technical limitations and checks to discuss honestly in interviews:
 - Seller geography requires care because the corresponding location relationship is inactive.
 - Initial measure checks and visual reviews were completed; exhaustive model/report validation was not claimed.
 
-## 8. Evidence and next review checklist
+## 8. Implementation evidence and outstanding verification
 
 **Verified sources available:** Main project README; data-cleaning reports; Power BI model diagram; current Manage relationships screenshot; formula-bar screenshots for `dim_date` and `Customer Purchase Frequency`.
 
-**To complete in the next technical review:**
+**Outstanding verification:**
 
 1. Inspect Power Query **Applied Steps** for all relevant queries and inventory each actual **Group By** operation (columns, aggregation, result).
 2. Inventory each **Merge Queries** operation, exact join type, join keys, and reason; verify whether any Append operations were used.
@@ -182,4 +182,4 @@ Key technical limitations and checks to discuss honestly in interviews:
 
 ---
 
-**Portfolio documentation principle:** Technical credibility comes from explaining decisions with reproducible evidence. This document intentionally separates **confirmed work** from **details awaiting verification**, rather than presenting plausible techniques as if they were all used.
+**Documentation approach:** Confirmed implementation details are distinguished from items requiring further verification.
