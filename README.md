@@ -79,7 +79,18 @@ The analysis uses nine related CSV datasets from the public Olist Brazilian E-Co
 
 ### Technical Methods & Implementation
 
-For a technical walkthrough of the implementation—including CSV ingestion and Import mode, Power Query **Group By**, **Merge Queries and join types**, duplicate handling, key design, relationships, filter direction, DAX calculated tables, and validation—see [Technical Methods Used](technical-methods-used/) folder.
+### Technical Methods & Implementation
+
+Detailed Power BI implementation documentation is available in the [Technical Methods Used](technical-methods-used/) folder.
+
+The completed technical documents cover:
+
+1. **Data Ingestion and Power BI Workflow** — CSV ingestion, Import mode, Power Query, semantic modelling, DAX, and reporting.
+2. **Group By Operations** — Numerical aggregation, frequency analysis, and grouped geographic records.
+3. **Merge Queries and Join Types** — Left Anti Joins, location coverage checks, and Append operations.
+4. **Other Power Query Transformations** — Data profiling, data types, text standardisation, duplicate removal, null handling, conditional columns, and custom columns.
+
+Additional documentation covering keys, data granularity, model relationships, DAX implementation, time intelligence, and technical validation is being developed.
 
 ## 7. Completed Power BI Dashboards
 
