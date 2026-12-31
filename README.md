@@ -79,8 +79,6 @@ The analysis uses nine related CSV datasets from the public Olist Brazilian E-Co
 
 ### Technical Methods & Implementation
 
-### Technical Methods & Implementation
-
 Detailed Power BI implementation documentation is available in the [Technical Methods Used](technical-methods-used/) folder.
 
 The completed technical documents cover:
