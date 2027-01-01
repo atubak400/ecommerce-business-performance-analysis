@@ -2,7 +2,7 @@
 
 **Business Intelligence | Power BI | Power Query | DAX | Data Modelling | Business Analytics**
 
-**Project Status:** Completed — dashboards, business insights, and project documentation; optional executive presentation not included  
+**Project Status:** Completed — data preparation, semantic modelling, DAX development, dashboards, and business insights; expanded technical documentation in progress.  
 **Industry:** E-Commerce / Online Retail  
 **Data Source:** Brazilian E-Commerce Public Dataset by Olist
 
